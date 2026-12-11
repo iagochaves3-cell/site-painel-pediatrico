@@ -301,6 +301,34 @@ main{flex:1 1 auto!important;min-height:120px}
 var BASE='https://iagochaves3-cell.github.io/';
 var ORDEM=["site-prescricao","site-catalogo-farmacologico-anvisa","site-catalogo-pediatrico","site-prescricao-pediatrica-segura","site-receitapediago","site-infusao-bic","site-dx-pediatricos-392","site-catalogo-diagnosticos","site-anamnese-pediatrica","site-emergencias-terapeutica","site-reidratacao-pediatrica","site-infoswb","site-orientacoes-aos-pais","site-sitegpts-30","site-portal","site-bic-completo","site-busca","site-escores","site-parada","site-soroterapia","site-soroterapia-completa","site-ventilacao","site-neonatologia","site-relatorios","site-receita-ped","site-completo"];                 // slugs na ordem das abas
 var MAP={"site-prescricao":{url:"https://iagochaves3-cell.github.io/site-prescricao/",nome:"Prescrição",desc:"403 medicamentos, 1.520 apresentações e 2.281 esquemas. Dose, volume, gotas e vazão pelo peso e pela idade.",cat:"Posologia pediátrica"},"site-catalogo-farmacologico-anvisa":{url:"https://iagochaves3-cell.github.io/site-catalogo-farmacologico-anvisa/",nome:"Catálogo ANVISA",desc:"555 fármacos com monografia, 1.611 posologias por indicação e 10.000 esquemas.",cat:"Catálogo e conversões"},"site-catalogo-pediatrico":{url:"https://iagochaves3-cell.github.io/site-catalogo-pediatrico/",nome:"Catálogo Posológico",desc:"Índice posológico com atualizações diárias e consulta por nome do fármaco.",cat:"Catálogo e planilhas"},"site-prescricao-pediatrica-segura":{url:"https://iagochaves3-cell.github.io/site-prescricao-pediatrica-segura/",nome:"Receituário Domiciliar",desc:"Prescrição para casa e plano de cuidados domiciliares, com linguagem clara para a família.",cat:"Diluições e monografias"},"site-receitapediago":{url:"https://iagochaves3-cell.github.io/site-receitapediago/",nome:"ReceitaPediago",desc:"Revisão clínica e contratos versionados do acervo Receita PED.",cat:"Planilhas da biblioteca"},"site-infusao-bic":{url:"https://iagochaves3-cell.github.io/site-infusao-bic/",nome:"Infusão Contínua",desc:"Drogas vasoativas e sedativos em bomba de infusão, com regras de diluição por kg.",cat:"Diluições e monografias"},"site-dx-pediatricos-392":{url:"https://iagochaves3-cell.github.io/site-dx-pediatricos-392/",nome:"Diagnósticos",desc:"385 diagnósticos com orientação clínica, riscos, evolução e opções terapêuticas.",cat:"Conduta pediátrica"},"site-catalogo-diagnosticos":{url:"https://iagochaves3-cell.github.io/site-catalogo-diagnosticos/",nome:"Catálogo de Diagnósticos",desc:"315 do catálogo central somados a 1.500 nominais: 1.815 registros consultáveis.",cat:"Catálogo pediátrico"},"site-anamnese-pediatrica":{url:"https://iagochaves3-cell.github.io/site-anamnese-pediatrica/",nome:"Anamnese",desc:"Roteiro estruturado de anamnese e exame físico por sistemas e por ABCDE.",cat:"Medicações pediátricas"},"site-emergencias-terapeutica":{url:"https://iagochaves3-cell.github.io/site-emergencias-terapeutica/",nome:"Emergências",desc:"Condutas de urgência e emergência pediátrica organizadas por cenário clínico.",cat:"Medicações pediátricas"},"site-reidratacao-pediatrica":{url:"https://iagochaves3-cell.github.io/site-reidratacao-pediatrica/",nome:"Reidratação",desc:"Manutenção Holliday-Segar, expansão volêmica e reposição de perdas.",cat:"Planilhas da biblioteca"},"site-infoswb":{url:"https://iagochaves3-cell.github.io/site-infoswb/",nome:"infosWB",desc:"Compêndio de referência com dados clínicos consolidados para consulta rápida.",cat:"Bulas e apresentações"},"site-orientacoes-aos-pais":{url:"https://iagochaves3-cell.github.io/site-orientacoes-aos-pais/",nome:"Orientações aos Pais",desc:"Material de alta: cuidados domiciliares, sinais de alarme e retorno.",cat:"Bulas e apresentações"},"site-sitegpts-30":{url:"https://iagochaves3-cell.github.io/site-sitegpts-30/",nome:"Portal do Acervo",desc:"Biblioteca com todos os endereços dos SiteGPTs, incluindo a Receita PED v2.0.",cat:"Catálogo pediátrico"},"site-portal":{url:"https://iagochaves3-cell.github.io/site-portal/",nome:"Biblioteca Pediátrica",desc:"Índice das dez ferramentas originais do projeto.",cat:"Planilhas da biblioteca"},"site-bic-completo":{url:"https://iagochaves3-cell.github.io/site-bic-completo/",nome:"Infusao BIC completa",desc:"52 drogas e 183 preparos de infusao continua, com vazao em mL/h calculada pelo peso.",cat:"Infusao continua"},"site-busca":{url:"https://iagochaves3-cell.github.io/site-busca/",nome:"Busca unica",desc:"Um campo sobre todo o acervo: medicamento, farmaco, diagnostico, escore, tema e item de parada.",cat:"Indice do acervo"},"site-escores":{url:"https://iagochaves3-cell.github.io/site-escores/",nome:"Escores clinicos",desc:"281 instrumentos em 37 especialidades, com calculo e interpretacao.",cat:"Escores e indices"},"site-parada":{url:"https://iagochaves3-cell.github.io/site-parada/",nome:"Folha de parada",desc:"55 itens de sala vermelha com dose por peso, diluicao explicita e checagem reversa.",cat:"Urgencia e emergencia"},"site-soroterapia":{url:"https://iagochaves3-cell.github.io/site-soroterapia/",nome:"Soroterapia",desc:"Reidratacao, manutencao, expansao e compositor de solucao por peso.",cat:"Soroterapia"},"site-soroterapia-completa":{url:"https://iagochaves3-cell.github.io/site-soroterapia-completa/",nome:"Soroterapia completa",desc:"Dez modulos integrados: manutencao, composicao, fracionamento, neonatos e TIG, expansao e correcao.",cat:"Soroterapia"},"site-ventilacao":{url:"https://iagochaves3-cell.github.io/site-ventilacao/",nome:"Ventilacao mecanica",desc:"Cinco guias e dezessete contextos clinicos com parametros, sedoanalgesia e desmame.",cat:"Terapia intensiva"},"site-neonatologia":{url:"https://iagochaves3-cell.github.io/site-neonatologia/",nome:"Neonatologia",desc:"46 capitulos e 646 temas do periodo neonatal, com 126 fontes.",cat:"Neonatologia"},"site-relatorios":{url:"https://iagochaves3-cell.github.io/site-relatorios/",nome:"Relatorios medicos",desc:"94 modelos de documento: anamnese, evolucao, alta, transferencia e parecer.",cat:"Documentacao"},"site-receita-ped":{url:"https://iagochaves3-cell.github.io/site-receita-ped/",nome:"Receita PED",desc:"Biblioteca documental com 912 registros e folha de parada integrada.",cat:"Posologia pediatrica"},"site-completo":{url:"https://iagochaves3-cell.github.io/site-completo/",nome:"Painel completo",desc:"Capa com idade, peso e diagnostico que abre os capitulos do acervo.",cat:"Indice do acervo"},};                    // slug -> {url, nome, desc, cat}
+// ---- gera abas e linhas a partir de ORDEM/MAP (fonte unica) ----
+(function(){
+  var navBox=document.querySelector('.nav');
+  var lista=document.querySelector('.lista');
+  var CATORD={};
+  if(navBox){
+    var html='';
+    ORDEM.forEach(function(s){
+      var d=MAP[s]; if(!d) return;
+      html+='<button class="nv" type="button" role="tab" data-t="'+s+'" aria-selected="false">'+
+            d.nome.toUpperCase()+'</button>';
+    });
+    navBox.innerHTML=html;
+  }
+  if(lista){
+    var l='';
+    ORDEM.forEach(function(s,i){
+      var d=MAP[s]; if(!d) return;
+      var idx=(i+1<10?'0':'')+(i+1);
+      var busca=(d.nome+' '+d.desc+' '+d.cat).toLowerCase();
+      l+='<li><button class="row" type="button" data-t="'+s+'" data-b="'+busca+'">'+
+         '<span class="idx">'+idx+'</span><span class="nm">'+d.nome+'</span>'+
+         '<span class="ct">'+d.cat.toUpperCase()+'</span>'+
+         '<span class="go" aria-hidden="true">\u2197</span></button></li>';
+    });
+    lista.innerHTML=l;
+  }
+})();
 var nav=Array.prototype.slice.call(document.querySelectorAll('.nv'));
 var rows=Array.prototype.slice.call(document.querySelectorAll('.row'));
 var paneInicio=document.getElementById('paneInicio');
@@ -425,7 +453,7 @@ window.PAINEL_VOLTAR=function(){ indice(); };
 var h=(location.hash||'').replace('#','');
 if(h&&siteDe(h)) abre(h); else indice();
 
-window.__TESTE={abas:nav.length,projetos:rows.length,ok:nav.length===15&&rows.length===15};
+window.__TESTE={abas:nav.length,projetos:rows.length,ok:nav.length===26&&rows.length===26};
 })();
 </script>
 </body>
