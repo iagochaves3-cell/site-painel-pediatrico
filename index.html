@@ -153,7 +153,7 @@ body.modo-site .arrow{width:34px;height:34px;font-size:12px}
 body.modo-site .eyebrow{display:none}
 
 /* ================= conteúdo ================= */
-main{position:relative;flex:1 1 auto;min-height:160px;overflow:hidden;display:block}
+main{position:relative;overflow:hidden;display:block;min-height:120px}
 body.modo-site main{height:calc(100vh - var(--nav-h) - var(--bar-h) - 104px - 74px);min-height:200px}
 .pane{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
 #paneInicio{padding:0 var(--pad)}
@@ -330,6 +330,7 @@ function indice(){
   paneFrame.hidden=true; paneInicio.hidden=false;
   marcar('__indice__');
   h1.innerHTML='Painel <em>Pediátrico</em>';
+  if(typeof ajusta==='function') setTimeout(ajusta,0);
   sub.textContent='Da consulta regulatória à posologia à beira do leito — 15 ferramentas num só lugar.';
   try{history.replaceState(null,'','#');}catch(e){}
 }
@@ -341,6 +342,7 @@ function abre(slug){
   paneInicio.hidden=true; paneFrame.hidden=false;
   marcar(slug);
   h1.textContent=s.nome.toUpperCase();
+  if(typeof ajusta==='function') setTimeout(ajusta,0);
   sub.textContent=s.desc;
   try{history.replaceState(null,'','#'+slug);}catch(e){}
 
@@ -397,12 +399,24 @@ function tema(t){
   bt.textContent=(t==='light')?'◐':'◑';
   bt.setAttribute('title',(t==='light')?'Tema escuro':'Tema claro');
 }
-var salvo=null; try{salvo=localStorage.getItem('pp-tema');}catch(e){}
+var salvo=null; try{salvo=localStorage.getItem('pp-tema-v1');}catch(e){}
 tema(salvo==='light'?'light':'dark');
 bt.addEventListener('click',function(){
   var nv=(raiz.getAttribute('data-theme')==='light')?'dark':'light';
-  tema(nv); try{localStorage.setItem('pp-tema',nv);}catch(e){}
+  tema(nv); try{localStorage.setItem('pp-tema-v1',nv);}catch(e){}
 });
+
+// dimensiona o main pela altura real da janela (não depende de flex/grid)
+function ajusta(){
+  var top=document.querySelector('.top').offsetHeight
+        + document.querySelector('.nav').offsetHeight
+        + document.querySelector('.hero').offsetHeight
+        + (document.body.classList.contains('modo-site') ? 0 : document.querySelector('footer').offsetHeight);
+  var h = Math.max(120, window.innerHeight - top - 2);
+  document.querySelector('main').style.height = h + 'px';
+}
+ajusta();
+window.addEventListener('resize',ajusta);
 
 // rota inicial
 var h=(location.hash||'').replace('#','');
