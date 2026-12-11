@@ -418,6 +418,9 @@ function ajusta(){
 ajusta();
 window.addEventListener('resize',ajusta);
 
+// o site embutido chama isto quando clica em VOLTAR
+window.PAINEL_VOLTAR=function(){ indice(); };
+
 // rota inicial
 var h=(location.hash||'').replace('#','');
 if(h&&siteDe(h)) abre(h); else indice();
