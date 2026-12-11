@@ -3,326 +3,413 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Painel Pediátrico • Acervo clínico</title>
-<meta name="description" content="Todas as ferramentas clínicas pediátricas em abas: prescrição, catálogo farmacológico, diagnósticos, emergência e referência.">
+<title>Painel Pediátrico — acervo clínico</title>
+<meta name="description" content="15 ferramentas clínicas pediátricas: prescrição calculada, catálogo farmacológico, diagnósticos, emergência e referência.">
+<meta name="color-scheme" content="dark light">
 <style>
-:root{color-scheme:dark;--ink:#f8f3ff;--muted:#c8bad4;--paper:#0e0714;--surface:#150a1e;
---line:#684d78;--black:#281632;--soft-black:#40264d;--alert:#ff9cad;--pad:clamp(1rem,3vw,2.2rem)}
-:root[data-theme=light]{color-scheme:light;--ink:#1c1024;--muted:#5c4a68;--paper:#f7f2fb;
---surface:#efe6f6;--line:#b9a3c9;--black:#e8ddf1;--soft-black:#dccfe8;--alert:#a11f3c}
+:root{
+  --bg:#080808; --bg2:#0d0d0d; --fg:#f4f4f2; --mut:#8a8a86; --dim:#5c5c58;
+  --line:#232323; --line2:#3a3a38; --hover:#141414;
+  --pad:clamp(16px,3.4vw,52px);
+  --nav-h:60px; --bar-h:46px;
+}
+:root[data-theme=light]{
+  --bg:#f6f5f2; --bg2:#efeee9; --fg:#101010; --mut:#5f5f5a; --dim:#8a8a84;
+  --line:#d9d7d0; --line2:#b9b7ae; --hover:#eae8e2;
+}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;color:var(--ink);overflow:hidden;
-font-family:Aptos,"Avenir Next","Segoe UI",Inter,system-ui,sans-serif;
-background:radial-gradient(circle at 16% 8%,#321d3f 0%,#0000 32%),
-           radial-gradient(circle at 82% 88%,#26132f 0%,#0000 28%),
-           linear-gradient(145deg,#07040a 0%,#100716 50%,#1d0d25 100%)}
-:root[data-theme=light] body{
-background:radial-gradient(circle at 16% 8%,#e9dcf5 0%,#0000 32%),
-           radial-gradient(circle at 82% 88%,#f0e4f8 0%,#0000 28%),
-           linear-gradient(145deg,#fbf8fd 0%,#f6f0fa 50%,#efe5f6 100%)}
-a{color:inherit}
+body{
+  margin:0;background:var(--bg);color:var(--fg);overflow:hidden;
+  font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  height:100vh;height:100dvh;
+  display:flex;flex-direction:column;
+}
+body.modo-site footer{display:none}
+html,body{height:100vh;height:100dvh}
+body{display:flex!important;flex-direction:column!important;min-height:0}
+body>*{flex-shrink:0}
+main{flex:1 1 auto!important;min-height:120px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
 
-/* ---------- cabeçalho ---------- */
-.mast{display:flex;align-items:center;gap:14px;padding:12px var(--pad) 10px;
-border-bottom:1px solid var(--line);flex-wrap:wrap;position:relative;z-index:3}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
-.brand-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
-color:#fff;font-weight:800;font-size:13px;letter-spacing:.02em;
-background:linear-gradient(145deg,#a894b4 0%,#4d355b 15%,#211229 42%,#6f587c 69%,#180c1e 100%);
-border:1px solid #90799e;box-shadow:inset 0 1px #f1e8f770,inset 0 -1px #09040d,0 10px 26px #050207cc}
-.brand-txt{display:grid;line-height:1.15}
-.brand-txt b{font-size:15px;letter-spacing:.01em}
-.brand-txt span{font-size:10.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.mast-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
-.mast-right button{border:1px solid var(--line);border-radius:9px;color:var(--ink);
-background:var(--soft-black);padding:.5rem .8rem;font:inherit;font-size:.78rem;font-weight:700;
-cursor:pointer;white-space:nowrap;min-height:38px}
-.mast-right button:hover{background:#57386a;color:#fff}
-:root[data-theme=light] .mast-right button:hover{background:var(--line);color:#fff}
+/* ================= barra superior ================= */
+.top{
+  display:flex;align-items:center;gap:clamp(12px,2.2vw,34px);
+  height:var(--nav-h);padding:0 var(--pad);border-bottom:1px solid var(--line);
+  flex:0 0 auto;position:relative;z-index:20;background:var(--bg);
+}
+.logo{
+  font-size:clamp(15px,1.5vw,19px);font-weight:800;letter-spacing:-.02em;
+  display:flex;align-items:center;gap:9px;white-space:nowrap;
+}
+.logo i{
+  width:22px;height:22px;border:1.5px solid var(--fg);border-radius:50%;
+  display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:700;
+  letter-spacing:0;
+}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.ghost{
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  border:1px solid var(--line2);padding:9px 14px;white-space:nowrap;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.ghost:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.icon-btn{
+  width:34px;height:34px;border:1px solid var(--line2);display:grid;place-items:center;
+  font-size:12px;transition:background .15s,color .15s;
+}
+.icon-btn:hover{background:var(--fg);color:var(--bg)}
 
-/* ---------- barra de abas (pílula) ---------- */
-.tabbar{display:flex;gap:4px;margin:10px var(--pad) 0;padding:5px;height:54px;
-background:#0c0611;border:1px solid #523963;border-radius:12px;overflow-x:auto;
-box-shadow:inset 0 1px #ffffff0d,0 8px 24px #03010470;scrollbar-width:thin}
-:root[data-theme=light] .tabbar{background:#efe6f6;border-color:#b9a3c9;box-shadow:inset 0 1px #fff,0 6px 18px #00000012}
-.tabbar::-webkit-scrollbar{height:5px}
-.tabbar::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
-.tab{flex:0 0 auto;max-width:220px;border:1px solid transparent;border-radius:8px;
-background:transparent;color:#cdbde2;font:inherit;font-size:14px;font-weight:700;
-padding:.5rem 1rem;cursor:pointer;white-space:nowrap;min-height:42px}
-:root[data-theme=light] .tab{color:#5c4a68}
-.tab:hover{color:#fff;background:#2a1733}
-:root[data-theme=light] .tab:hover{color:#1c1024;background:#e2d6ee}
-.tab[aria-selected=true]{color:#fff;border-color:#8f789d;
-background:linear-gradient(112deg,#806c8c 0%,#412c4d 17%,#1d1024 43%,#5b4267 70%,#211329 100%);
-box-shadow:inset 0 1px #eee4f45c,inset 0 -1px #0a050d,0 4px 14px #020103cc}
-:root[data-theme=light] .tab[aria-selected=true]{color:#fff;border-color:#8f789d;
-background:linear-gradient(112deg,#8a6f9b 0%,#5b3d6b 25%,#3d2549 60%,#6d4f7e 100%)}
+/* ================= navegação (abas) ================= */
+.nav{
+  display:flex;align-items:stretch;gap:0;height:var(--bar-h);flex:0 0 auto;
+  border-bottom:1px solid var(--line);padding:0 var(--pad);overflow-x:auto;
+  scrollbar-width:none;position:relative;z-index:19;background:var(--bg);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 26px),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 26px),transparent 100%);
+}
+.nav::-webkit-scrollbar{display:none}
+.nv{
+  flex:0 0 auto;font-size:10.5px;letter-spacing:.15em;font-weight:700;
+  color:var(--mut);padding:0 15px;border-bottom:1.5px solid transparent;
+  white-space:nowrap;transition:color .13s,border-color .13s;margin-bottom:-1px;
+}
+.nv:first-child{padding-left:2px}
+.nv:hover{color:var(--fg)}
+.nv[aria-selected=true]{color:var(--fg);border-bottom-color:var(--fg)}
 
-/* ---------- área ---------- */
-main{position:relative;height:calc(100vh - 118px);height:calc(100dvh - 118px);margin-top:10px}
-.pane{position:absolute;inset:0;overflow:auto}
-#paneInicio{padding:0 var(--pad) 3rem}
+/* ================= herói ================= */
+.hero{
+  position:relative;flex:0 0 auto;overflow:hidden;border-bottom:1px solid var(--line);
+  height:clamp(240px,42vh,520px);min-height:240px;flex:0 0 auto;transition:height .32s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 var(--pad) clamp(20px,3vw,40px);
+  background:
+    radial-gradient(120% 95% at 18% 6%, #1b1b1b 0%, transparent 58%),
+    radial-gradient(95% 85% at 88% 92%, #171717 0%, transparent 55%),
+    linear-gradient(158deg,#0c0c0c 0%,#090909 45%,#111 100%);
+}
+:root[data-theme=light] .hero{
+  background:
+    radial-gradient(120% 95% at 18% 6%, #e6e4dd 0%, transparent 58%),
+    radial-gradient(95% 85% at 88% 92%, #eceae3 0%, transparent 55%),
+    linear-gradient(158deg,#f1efe9 0%,#f6f5f2 45%,#eae8e1 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 148px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 132px);
+}
+:root[data-theme=light] .hero::before{
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 148px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,transparent 1px 132px);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55) 100%);
+}
+:root[data-theme=light] .hero::after{background:linear-gradient(180deg,transparent 35%,rgba(255,255,255,.5) 100%)}
+.hero-in{position:relative;z-index:2;width:100%}
+.eyebrow{
+  font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);
+  display:flex;gap:16px;flex-wrap:wrap;margin-bottom:clamp(8px,1.4vw,16px);
+}
+h1{
+  font-size:clamp(30px,7.2vw,84px);line-height:.92;letter-spacing:-.045em;
+  font-weight:800;text-transform:uppercase;margin:0 0 12px;max-width:16ch;
+}
+h1 em{font-style:normal;color:var(--mut)}
+.hero p{
+  margin:0;color:var(--mut);font-size:clamp(11.5px,1.25vw,14.5px);
+  max-width:56ch;line-height:1.5;
+}
+/* setas */
+.arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:clamp(38px,3.6vw,52px);height:clamp(38px,3.6vw,52px);
+  border:1px solid rgba(255,255,255,.42);background:rgba(8,8,8,.42);
+  color:#fff;display:grid;place-items:center;font-size:15px;
+  backdrop-filter:blur(2px);transition:background .15s,color .15s,border-color .15s;
+}
+:root[data-theme=light] .arrow{border-color:rgba(0,0,0,.35);background:rgba(255,255,255,.55);color:#111}
+.arrow:hover{background:#fff;color:#000;border-color:#fff}
+:root[data-theme=light] .arrow:hover{background:#111;color:#fff;border-color:#111}
+.arrow.prev{left:var(--pad)}
+.arrow.next{right:var(--pad)}
+
+/* modo site: herói compacto */
+body.modo-site .hero{height:104px;min-height:104px;max-height:104px;padding-bottom:14px}
+body.modo-site h1{font-size:clamp(19px,2.6vw,32px);margin-bottom:2px;max-width:none}
+body.modo-site .hero p{font-size:11px;color:var(--dim);max-width:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.modo-site .arrow{width:34px;height:34px;font-size:12px}
+body.modo-site .eyebrow{display:none}
+
+/* ================= conteúdo ================= */
+main{position:relative;flex:1 1 auto;min-height:160px;overflow:hidden;display:block}
+body.modo-site main{height:calc(100vh - var(--nav-h) - var(--bar-h) - 104px - 74px);min-height:200px}
+.pane{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
+#paneInicio{padding:0 var(--pad)}
 iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 
-/* ---------- índice ---------- */
-.intro{padding:clamp(1.3rem,3.5vw,2.3rem) 0 1rem}
-.eyebrow{display:flex;gap:.7rem 1.4rem;flex-wrap:wrap;color:var(--muted);
-font:700 .72rem/1.35 ui-monospace,monospace;letter-spacing:.11em;margin-bottom:.8rem}
-.eyebrow span:first-child{color:#d8b7ff}
-:root[data-theme=light] .eyebrow span:first-child{color:#6d3f96}
-h1,h2,h3,p{margin-top:0}
-h1{font-size:clamp(1.9rem,4.6vw,3.4rem);letter-spacing:-.045em;line-height:1;margin:.1em 0 .3em;font-weight:800}
-h1 span{background:linear-gradient(100deg,#e6d7ff,#a17cc4 60%,#e6d7ff);
--webkit-background-clip:text;background-clip:text;color:transparent}
-.intro>p{color:var(--muted);font-size:clamp(.95rem,1.4vw,1.08rem);max-width:60ch;margin-bottom:0}
-.section-bar{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
-flex-wrap:wrap;padding-top:1.4rem}
-h2{font-size:clamp(1.1rem,2.2vw,1.5rem);letter-spacing:-.02em}
-.section-bar>span{color:var(--muted);font:700 .7rem/1.3 ui-monospace,monospace;letter-spacing:.1em}
-.finder{margin:.6rem 0 1.2rem;max-width:34rem}
-label{display:block;font-weight:700;margin-bottom:.35rem;font-size:.84rem}
-input{min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line);
-border-radius:9px;padding:.6rem .85rem;width:100%;font:inherit;font-size:.92rem}
-input::placeholder{color:var(--muted);opacity:1}
-input:focus{outline:2px solid #a17cc4;outline-offset:1px}
-#feedback{margin-top:.4rem;color:var(--muted);font-size:.8rem}
-.collection{display:grid;gap:10px}
-article{border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#1b0f24,#140a1c);
-padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;
-box-shadow:0 6px 18px #03010440}
-:root[data-theme=light] article{background:linear-gradient(160deg,#fbf7fe,#f3ecf9);box-shadow:0 4px 12px #0000000f}
-article:hover{border-color:#a17cc4}
-.tag{color:#d8b7ff;margin-bottom:.3rem;font:700 .66rem/1.35 ui-monospace,monospace;letter-spacing:.1em}
-:root[data-theme=light] .tag{color:#6d3f96}
-h3{font-size:clamp(1.1rem,2.2vw,1.5rem);margin-bottom:.15rem;line-height:1.15;letter-spacing:-.02em}
-h3+p{color:var(--muted);margin-bottom:.3rem;font-size:.9rem}
-.sub{display:inline-flex;align-items:center;min-height:30px;color:#c9a7ee;font-size:.78rem;
-word-break:break-all;font-family:ui-monospace,monospace;text-decoration:none}
-:root[data-theme=light] .sub{color:#6d3f96}
-.open{border:1px solid #8f789d;border-radius:9px;color:#fff;font:inherit;font-weight:700;
-font-size:.86rem;padding:.6rem 1rem;min-height:44px;cursor:pointer;white-space:nowrap;
-display:inline-flex;align-items:center;gap:.6rem;
-background:linear-gradient(112deg,#806c8c 0%,#412c4d 17%,#1d1024 43%,#5b4267 70%,#211329 100%);
-box-shadow:inset 0 1px #eee4f45c,0 4px 14px #020103cc}
-.open:hover{filter:brightness(1.18)}
-.source{margin:1.8rem 0 1rem;border:1px solid var(--line);border-radius:12px;padding:clamp(.9rem,2.5vw,1.5rem);background:var(--surface)}
-.source h2{margin-bottom:.35rem;font-size:1rem}
-.source p{color:var(--muted);font-size:.86rem;margin-bottom:0}
-.source ul{margin:.8rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.1rem 1.4rem}
-.source a{display:inline-flex;align-items:center;min-height:34px;gap:.4rem;font-size:.85rem;color:#c9a7ee}
-:root[data-theme=light] .source a{color:#6d3f96}
-
-/* ---------- carregamento ---------- */
-#load{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper);z-index:2}
-#load p{color:var(--muted);font-size:.88rem}
-.spin{width:26px;height:26px;border:2px solid var(--line);border-top-color:#c9a7ee;
-border-radius:50%;animation:g .8s linear infinite;margin:0 auto .9rem}
-@keyframes g{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
-
-@media(max-width:640px){
- .tab{font-size:.8rem;padding:.45rem .7rem;max-width:none}
- .tabbar{height:auto;flex-wrap:wrap}
- .mast{padding:10px .8rem 8px}
- article{grid-template-columns:minmax(0,1fr)}
- .open{justify-self:start}
- main{height:calc(100vh - 150px);height:calc(100dvh - 150px)}
+/* lista do índice */
+.toolbar{
+  display:flex;align-items:center;gap:16px;padding:16px 0 10px;
+  border-bottom:1px solid var(--line);flex-wrap:wrap;
 }
-@media print{.mast-right,.tabbar,.finder,#load{display:none!important}
- main{height:auto}.pane{position:static;overflow:visible}iframe{display:none}
- body{background:#fff;color:#000}}
+.toolbar label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);
+  font-weight:700;white-space:nowrap}
+#busca{
+  flex:1;min-width:180px;background:transparent;border:0;border-bottom:1px solid var(--line2);
+  color:var(--fg);padding:7px 0;font:inherit;font-size:13.5px;outline:none;
+}
+#busca::placeholder{color:var(--dim)}
+#busca:focus{border-bottom-color:var(--fg)}
+#conta{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+ul.lista{list-style:none;margin:0;padding:0}
+ul.lista li{border-bottom:1px solid var(--line)}
+.row{
+  width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) auto 26px;
+  align-items:center;gap:clamp(10px,2vw,26px);padding:clamp(13px,1.9vw,20px) 4px;
+  text-align:left;transition:background .14s,padding .14s;
+}
+.row:hover{background:var(--hover);padding-left:12px}
+.idx{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--dim)}
+.nm{font-size:clamp(15px,2.3vw,25px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.ct{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mut);text-align:right;white-space:nowrap}
+.go{font-size:15px;color:var(--dim);transition:color .14s,transform .14s;text-align:right}
+.row:hover .go{color:var(--fg);transform:translate(2px,-2px)}
+.vazio{color:var(--mut);padding:44px 0;font-size:13px}
+
+/* ================= rodapé ================= */
+footer{
+  flex:0 0 auto;border-top:1px solid var(--line);padding:clamp(14px,2vw,22px) var(--pad);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:clamp(14px,2.4vw,40px);
+  font-size:11px;line-height:1.55;color:var(--mut);background:var(--bg);position:relative;z-index:10;
+}
+footer h4{
+  margin:0 0 5px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--fg);font-weight:700;
+}
+footer p{margin:0}
+footer .lang{display:flex;align-items:center;gap:7px;white-space:nowrap;align-self:end;
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+body.modo-site footer{display:none}
+html,body{height:100vh;height:100dvh}
+body{display:flex!important;flex-direction:column!important;min-height:0}
+body>*{flex-shrink:0}
+main{flex:1 1 auto!important;min-height:120px}
+
+/* ================= carregando ================= */
+#load{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);z-index:2}
+#load .bar{width:120px;height:1px;background:var(--line2);overflow:hidden;margin:0 auto 12px}
+#load .bar i{display:block;width:40%;height:100%;background:var(--fg);animation:run 1.1s ease-in-out infinite}
+#load p{margin:0;color:var(--mut);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+@keyframes run{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+@media(prefers-reduced-motion:reduce){#load .bar i{animation:none;width:100%}}
+
+@media(max-width:820px){
+  footer{grid-template-columns:1fr 1fr}
+  .ct{display:none}
+  .row{grid-template-columns:30px minmax(0,1fr) 22px}
+}
+@media(max-width:560px){
+  :root{--nav-h:54px;--bar-h:42px}
+  .hero{height:clamp(190px,34vh,300px)}
+  body.modo-site .hero{height:96px}
+  footer{grid-template-columns:1fr;gap:10px}
+  .ghost{display:none}
+}
+@media print{
+  .top,.nav,.arrow,.toolbar,footer,#load{display:none!important}
+  body{overflow:visible;background:#fff;color:#000}
+  .hero{height:auto;background:#fff;border:0}
+  main{position:static}.pane{position:static;overflow:visible}iframe{display:none}
+}
 </style>
 </head>
 <body>
 
-<header class="mast">
-  <a class="brand" href="./" id="brand">
-    <div class="brand-mark">PP</div>
-    <div class="brand-txt"><b>Painel Pediátrico</b><span>acervo clínico</span></div>
-  </a>
-  <div class="mast-right">
-    <button id="novaAba" type="button" title="Abrir a ferramenta atual em uma nova aba">Abrir em nova aba ↗</button>
-    <button id="theme" type="button" aria-pressed="false">Tema claro</button>
+<header class="top">
+  <a class="logo" href="./" id="logo"><i>PP</i>acervo pediátrico</a>
+  <div class="top-right">
+    <button class="ghost" id="novaAba" type="button">Abrir em nova aba ↗</button>
+    <button class="icon-btn" id="theme" type="button" aria-label="Alternar tema">◑</button>
   </div>
 </header>
 
-<nav class="tabbar" role="tablist" aria-label="Ferramentas">
-  <button class="tab inicio" role="tab" data-t="inicio" aria-selected="true" aria-controls="paneInicio">Índice</button>
-  <button class="tab" role="tab" data-t="site-prescricao" aria-selected="false" aria-controls="frame-panel">Prescrição</button><button class="tab" role="tab" data-t="site-catalogo-farmacologico-anvisa" aria-selected="false" aria-controls="frame-panel">Catálogo ANVISA</button><button class="tab" role="tab" data-t="site-catalogo-pediatrico" aria-selected="false" aria-controls="frame-panel">Cat. Posológico</button><button class="tab" role="tab" data-t="site-prescricao-pediatrica-segura" aria-selected="false" aria-controls="frame-panel">PPS v2.0</button><button class="tab" role="tab" data-t="site-receitapediago" aria-selected="false" aria-controls="frame-panel">ReceitaPediago</button><button class="tab" role="tab" data-t="site-infusao-bic" aria-selected="false" aria-controls="frame-panel">Infusão BIC</button><button class="tab" role="tab" data-t="site-dx-pediatricos-392" aria-selected="false" aria-controls="frame-panel">Diagnósticos</button><button class="tab" role="tab" data-t="site-catalogo-diagnosticos" aria-selected="false" aria-controls="frame-panel">Cat. Diagnósticos</button><button class="tab" role="tab" data-t="site-anamnese-pediatrica" aria-selected="false" aria-controls="frame-panel">Anamnese</button><button class="tab" role="tab" data-t="site-emergencias-terapeutica" aria-selected="false" aria-controls="frame-panel">Emergências</button><button class="tab" role="tab" data-t="site-reidratacao-pediatrica" aria-selected="false" aria-controls="frame-panel">Reidratação</button><button class="tab" role="tab" data-t="site-infoswb" aria-selected="false" aria-controls="frame-panel">infosWB</button><button class="tab" role="tab" data-t="site-orientacoes-aos-pais" aria-selected="false" aria-controls="frame-panel">Pais</button><button class="tab" role="tab" data-t="site-sitegpts-30" aria-selected="false" aria-controls="frame-panel">Portal</button><button class="tab" role="tab" data-t="site-portal" aria-selected="false" aria-controls="frame-panel">Biblioteca</button>
-</nav>
+<nav class="nav" role="tablist" aria-label="Ferramentas"><button class="nv" type="button" role="tab" data-t="site-prescricao" aria-selected="false">PRESCRIÇÃO</button><button class="nv" type="button" role="tab" data-t="site-catalogo-farmacologico-anvisa" aria-selected="false">CATÁLOGO ANVISA</button><button class="nv" type="button" role="tab" data-t="site-catalogo-pediatrico" aria-selected="false">CAT. POSOLÓGICO</button><button class="nv" type="button" role="tab" data-t="site-prescricao-pediatrica-segura" aria-selected="false">PPS V2.0</button><button class="nv" type="button" role="tab" data-t="site-receitapediago" aria-selected="false">RECEITAPEDIAGO</button><button class="nv" type="button" role="tab" data-t="site-infusao-bic" aria-selected="false">INFUSÃO BIC</button><button class="nv" type="button" role="tab" data-t="site-dx-pediatricos-392" aria-selected="false">DIAGNÓSTICOS</button><button class="nv" type="button" role="tab" data-t="site-catalogo-diagnosticos" aria-selected="false">CAT. DIAGNÓSTICOS</button><button class="nv" type="button" role="tab" data-t="site-anamnese-pediatrica" aria-selected="false">ANAMNESE</button><button class="nv" type="button" role="tab" data-t="site-emergencias-terapeutica" aria-selected="false">EMERGÊNCIAS</button><button class="nv" type="button" role="tab" data-t="site-reidratacao-pediatrica" aria-selected="false">REIDRATAÇÃO</button><button class="nv" type="button" role="tab" data-t="site-infoswb" aria-selected="false">INFOSWB</button><button class="nv" type="button" role="tab" data-t="site-orientacoes-aos-pais" aria-selected="false">PAIS</button><button class="nv" type="button" role="tab" data-t="site-sitegpts-30" aria-selected="false">PORTAL</button><button class="nv" type="button" role="tab" data-t="site-portal" aria-selected="false">BIBLIOTECA</button></nav>
+
+<section class="hero" aria-label="Apresentação">
+  <button class="arrow prev" id="prev" type="button" aria-label="Ferramenta anterior">←</button>
+  <button class="arrow next" id="next" type="button" aria-label="Próxima ferramenta">→</button>
+  <div class="hero-in">
+    <div class="eyebrow"><span>15 FERRAMENTAS</span><span>ÍNDICE CLÍNICO</span><span>CRM-MG 87901</span></div>
+    <h1 id="t1">Painel <em>Pediátrico</em></h1>
+    <p id="sub">Da consulta regulatória à posologia à beira do leito — 15 ferramentas num só lugar.</p>
+  </div>
+</section>
 
 <main>
   <section class="pane" id="paneInicio" role="tabpanel" aria-label="Índice">
-    <div class="intro">
-      <div class="eyebrow mono"><span>ÍNDICE DE NAVEGAÇÃO</span><span>15 FERRAMENTAS</span></div>
-      <h1>Painel <span>Pediátrico.</span></h1>
-      <p>Escolha o recurso pela aba acima ou pelo card abaixo — a ferramenta abre aqui mesmo,
-         sem sair do painel.</p>
+    <div class="toolbar">
+      <label for="busca">Buscar</label>
+      <input id="busca" type="search" placeholder="apresentação, diagnóstico, dose, infusão…" autocomplete="off">
+      <span id="conta">15 projetos</span>
     </div>
-    <div class="section-bar"><h2>Ferramentas do acervo</h2><span class="mono">15 PROJETOS</span></div>
-    <div class="finder">
-      <label for="busca">Buscar no painel</label>
-      <input id="busca" type="search" placeholder="Ex.: apresentação, diagnóstico, dose, infusão" autocomplete="off">
-      <div id="feedback" role="status" aria-live="polite">15 projetos encontrados</div>
-    </div>
-    <section class="collection" aria-label="Ferramentas">
-<article data-tags="prescrição 403 medicamentos, 1.520 apresentações e 2.281 esquemas. calcula dose, volume, gotas e vazão de infusão pelo peso e pela idade. posologia dose crianca infantil calculadora peso idade faixa etaria pediatria prescricao receita gotas ml infusao bomba vazao aprazamento posologia pediátrica"><div><p class="tag">POSOLOGIA PEDIÁTRICA · ABRE AQUI MESMO</p><h3>Prescrição</h3><p>403 medicamentos, 1.520 apresentações e 2.281 esquemas. Calcula dose, volume, gotas e vazão de infusão pelo peso e pela idade.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-prescricao/" target="_blank" rel="noopener">site-prescricao</a></div><button class="open" data-t="site-prescricao" aria-label="Abrir Prescrição">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="catálogo anvisa 555 fármacos com monografia, 1.611 posologias por indicação e 10.000 esquemas. conversões, emergência e proveniência em seis abas. catalogo medicamentos apresentacao concentracao principio ativo monografia indicacao esquema conversao gotas emergencia anvisa cmed catálogo e conversões"><div><p class="tag">CATÁLOGO E CONVERSÕES · ABRE AQUI MESMO</p><h3>Catálogo ANVISA</h3><p>555 fármacos com monografia, 1.611 posologias por indicação e 10.000 esquemas. Conversões, emergência e proveniência em seis abas.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-catalogo-farmacologico-anvisa/" target="_blank" rel="noopener">site-catalogo-farmacologico-anvisa</a></div><button class="open" data-t="site-catalogo-farmacologico-anvisa" aria-label="Abrir Catálogo ANVISA">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="catálogo posológico índice posológico com atualizações diárias e consulta por nome do fármaco. catalogo posologia planilha consulta atualizacao diaria doses catálogo e planilhas"><div><p class="tag">CATÁLOGO E PLANILHAS · ABRE AQUI MESMO</p><h3>Catálogo Posológico</h3><p>Índice posológico com atualizações diárias e consulta por nome do fármaco.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-catalogo-pediatrico/" target="_blank" rel="noopener">site-catalogo-pediatrico</a></div><button class="open" data-t="site-catalogo-pediatrico" aria-label="Abrir Catálogo Posológico">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="pps v2.0 prescrição pediátrica segura — script mestre ampliado e terapêutica completa, com protocolos numerados. pps prescricao segura protocolo diluicao monografia script mestre terapeutica diluições e monografias"><div><p class="tag">DILUIÇÕES E MONOGRAFIAS · ABRE AQUI MESMO</p><h3>PPS v2.0</h3><p>Prescrição Pediátrica Segura — script mestre ampliado e terapêutica completa, com protocolos numerados.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-prescricao-pediatrica-segura/" target="_blank" rel="noopener">site-prescricao-pediatrica-segura</a></div><button class="open" data-t="site-prescricao-pediatrica-segura" aria-label="Abrir PPS v2.0">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="receitapediago revisão clínica e contratos versionados do acervo receita ped. receita contrato revisao acervo versionado auditoria planilhas da biblioteca"><div><p class="tag">PLANILHAS DA BIBLIOTECA · ABRE AQUI MESMO</p><h3>ReceitaPediago</h3><p>Revisão clínica e contratos versionados do acervo Receita PED.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-receitapediago/" target="_blank" rel="noopener">site-receitapediago</a></div><button class="open" data-t="site-receitapediago" aria-label="Abrir ReceitaPediago">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="infusão bic drogas vasoativas e sedativos em bomba de infusão, com regras de diluição por kg. infusao continua bomba bic vasoativa adrenalina noradrenalina dobutamina sedativo diluicao regra vazao ml/h diluições e monografias"><div><p class="tag">DILUIÇÕES E MONOGRAFIAS · ABRE AQUI MESMO</p><h3>Infusão BIC</h3><p>Drogas vasoativas e sedativos em bomba de infusão, com regras de diluição por kg.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-infusao-bic/" target="_blank" rel="noopener">site-infusao-bic</a></div><button class="open" data-t="site-infusao-bic" aria-label="Abrir Infusão BIC">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="diagnósticos 385 diagnósticos com orientação clínica, riscos, evolução esperada e opções terapêuticas por indicação. diagnostico conduta orientacao risco evolucao tratamento protocolo pediatria doenca sindrome cid posologia pediátrica"><div><p class="tag">POSOLOGIA PEDIÁTRICA · ABRE AQUI MESMO</p><h3>Diagnósticos</h3><p>385 diagnósticos com orientação clínica, riscos, evolução esperada e opções terapêuticas por indicação.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-dx-pediatricos-392/" target="_blank" rel="noopener">site-dx-pediatricos-392</a></div><button class="open" data-t="site-dx-pediatricos-392" aria-label="Abrir Diagnósticos">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="catálogo de diagnósticos 315 do catálogo central somados a 1.500 nominais: 1.815 registros consultáveis. catalogo diagnostico indice nominal lista cid registros catálogo pediátrico"><div><p class="tag">CATÁLOGO PEDIÁTRICO · ABRE AQUI MESMO</p><h3>Catálogo de Diagnósticos</h3><p>315 do catálogo central somados a 1.500 nominais: 1.815 registros consultáveis.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-catalogo-diagnosticos/" target="_blank" rel="noopener">site-catalogo-diagnosticos</a></div><button class="open" data-t="site-catalogo-diagnosticos" aria-label="Abrir Catálogo de Diagnósticos">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="anamnese roteiro estruturado de anamnese e exame físico por sistemas e por abcde. anamnese exame fisico abcd roteiro consulta avaliacao sistemas medicações pediátricas"><div><p class="tag">MEDICAÇÕES PEDIÁTRICAS · ABRE AQUI MESMO</p><h3>Anamnese</h3><p>Roteiro estruturado de anamnese e exame físico por sistemas e por ABCDE.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-anamnese-pediatrica/" target="_blank" rel="noopener">site-anamnese-pediatrica</a></div><button class="open" data-t="site-anamnese-pediatrica" aria-label="Abrir Anamnese">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="emergências condutas de urgência e emergência pediátrica organizadas por cenário clínico. emergencia urgencia parada choque anafilaxia convulsao conduta cenario medicações pediátricas"><div><p class="tag">MEDICAÇÕES PEDIÁTRICAS · ABRE AQUI MESMO</p><h3>Emergências</h3><p>Condutas de urgência e emergência pediátrica organizadas por cenário clínico.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-emergencias-terapeutica/" target="_blank" rel="noopener">site-emergencias-terapeutica</a></div><button class="open" data-t="site-emergencias-terapeutica" aria-label="Abrir Emergências">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="reidratação manutenção holliday-segar, expansão volêmica e reposição de perdas — oms, rch melbourne e nice. reidratacao hidratacao soro holliday segar expansao manutencao diarreia desidratacao plano a b c planilhas da biblioteca"><div><p class="tag">PLANILHAS DA BIBLIOTECA · ABRE AQUI MESMO</p><h3>Reidratação</h3><p>Manutenção Holliday-Segar, expansão volêmica e reposição de perdas — OMS, RCH Melbourne e NICE.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-reidratacao-pediatrica/" target="_blank" rel="noopener">site-reidratacao-pediatrica</a></div><button class="open" data-t="site-reidratacao-pediatrica" aria-label="Abrir Reidratação">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="infoswb compêndio de referência com dados clínicos consolidados para consulta rápida. compendio referencia bula apresentacao dados clinicos bulas e apresentações"><div><p class="tag">BULAS E APRESENTAÇÕES · ABRE AQUI MESMO</p><h3>infosWB</h3><p>Compêndio de referência com dados clínicos consolidados para consulta rápida.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-infoswb/" target="_blank" rel="noopener">site-infoswb</a></div><button class="open" data-t="site-infoswb" aria-label="Abrir infosWB">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="orientações aos pais material de alta: cuidados domiciliares, sinais de alarme e retorno. orientacao pais alta cuidado domiciliar sinal de alarme retorno bulas e apresentações"><div><p class="tag">BULAS E APRESENTAÇÕES · ABRE AQUI MESMO</p><h3>Orientações aos Pais</h3><p>Material de alta: cuidados domiciliares, sinais de alarme e retorno.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-orientacoes-aos-pais/" target="_blank" rel="noopener">site-orientacoes-aos-pais</a></div><button class="open" data-t="site-orientacoes-aos-pais" aria-label="Abrir Orientações aos Pais">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="portal do acervo biblioteca com todos os endereços dos sitegpts, incluindo a receita ped v2.0. portal biblioteca sitegpts enderecos receita ped v2 indice catálogo pediátrico"><div><p class="tag">CATÁLOGO PEDIÁTRICO · ABRE AQUI MESMO</p><h3>Portal do Acervo</h3><p>Biblioteca com todos os endereços dos SiteGPTs, incluindo a Receita PED v2.0.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-sitegpts-30/" target="_blank" rel="noopener">site-sitegpts-30</a></div><button class="open" data-t="site-sitegpts-30" aria-label="Abrir Portal do Acervo">Abrir <span aria-hidden="true">→</span></button></article>
-<article data-tags="biblioteca pediátrica índice das dez ferramentas originais do projeto. portal biblioteca historico ferramentas indice planilhas da biblioteca"><div><p class="tag">PLANILHAS DA BIBLIOTECA · ABRE AQUI MESMO</p><h3>Biblioteca Pediátrica</h3><p>Índice das dez ferramentas originais do projeto.</p><a class="sub" href="https://iagochaves3-cell.github.io/site-portal/" target="_blank" rel="noopener">site-portal</a></div><button class="open" data-t="site-portal" aria-label="Abrir Biblioteca Pediátrica">Abrir <span aria-hidden="true">→</span></button></article>
-      <p id="vazio" hidden>Nenhum projeto corresponde à busca.</p>
-    </section>
-    <aside class="source">
-      <h2>Fontes oficiais</h2>
-      <p>Este painel é um índice do acervo clínico, não um serviço da Anvisa. Os links levam
-         aos sites das instituições.</p>
-      <ul><li><a href="https://www.gov.br/anvisa/pt-br/sistemas/bulario-eletronico" target="_blank" rel="noopener">Bulário Eletrônico ↗</a></li><li><a href="https://www.gov.br/anvisa/pt-br/sistemas/sistema-de-consultas" target="_blank" rel="noopener">Sistema de Consultas ↗</a></li><li><a href="https://butantan.gov.br/soros-e-vacinas" target="_blank" rel="noopener">Butantan — soros ↗</a></li><li><a href="https://www.gov.br/saude/pt-br" target="_blank" rel="noopener">Ministério da Saúde ↗</a></li></ul>
-    </aside>
+    <ul class="lista">
+<li><button class="row" type="button" data-t="site-prescricao" data-b="prescrição 403 medicamentos, 1.520 apresentações e 2.281 esquemas. dose, volume, gotas e vazão pelo peso e pela idade. posologia pediátrica"><span class="idx">01</span><span class="nm">Prescrição</span><span class="ct">POSOLOGIA PEDIÁTRICA</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-catalogo-farmacologico-anvisa" data-b="catálogo anvisa 555 fármacos com monografia, 1.611 posologias por indicação e 10.000 esquemas. catálogo e conversões"><span class="idx">02</span><span class="nm">Catálogo ANVISA</span><span class="ct">CATÁLOGO E CONVERSÕES</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-catalogo-pediatrico" data-b="catálogo posológico índice posológico com atualizações diárias e consulta por nome do fármaco. catálogo e planilhas"><span class="idx">03</span><span class="nm">Catálogo Posológico</span><span class="ct">CATÁLOGO E PLANILHAS</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-prescricao-pediatrica-segura" data-b="prescrição pediátrica segura script mestre ampliado e terapêutica completa, com protocolos numerados. diluições e monografias"><span class="idx">04</span><span class="nm">Prescrição Pediátrica Segura</span><span class="ct">DILUIÇÕES E MONOGRAFIAS</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-receitapediago" data-b="receitapediago revisão clínica e contratos versionados do acervo receita ped. planilhas da biblioteca"><span class="idx">05</span><span class="nm">ReceitaPediago</span><span class="ct">PLANILHAS DA BIBLIOTECA</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-infusao-bic" data-b="infusão contínua drogas vasoativas e sedativos em bomba de infusão, com regras de diluição por kg. diluições e monografias"><span class="idx">06</span><span class="nm">Infusão Contínua</span><span class="ct">DILUIÇÕES E MONOGRAFIAS</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-dx-pediatricos-392" data-b="diagnósticos 385 diagnósticos com orientação clínica, riscos, evolução e opções terapêuticas. conduta pediátrica"><span class="idx">07</span><span class="nm">Diagnósticos</span><span class="ct">CONDUTA PEDIÁTRICA</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-catalogo-diagnosticos" data-b="catálogo de diagnósticos 315 do catálogo central somados a 1.500 nominais: 1.815 registros consultáveis. catálogo pediátrico"><span class="idx">08</span><span class="nm">Catálogo de Diagnósticos</span><span class="ct">CATÁLOGO PEDIÁTRICO</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-anamnese-pediatrica" data-b="anamnese roteiro estruturado de anamnese e exame físico por sistemas e por abcde. medicações pediátricas"><span class="idx">09</span><span class="nm">Anamnese</span><span class="ct">MEDICAÇÕES PEDIÁTRICAS</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-emergencias-terapeutica" data-b="emergências condutas de urgência e emergência pediátrica organizadas por cenário clínico. medicações pediátricas"><span class="idx">10</span><span class="nm">Emergências</span><span class="ct">MEDICAÇÕES PEDIÁTRICAS</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-reidratacao-pediatrica" data-b="reidratação manutenção holliday-segar, expansão volêmica e reposição de perdas. planilhas da biblioteca"><span class="idx">11</span><span class="nm">Reidratação</span><span class="ct">PLANILHAS DA BIBLIOTECA</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-infoswb" data-b="infoswb compêndio de referência com dados clínicos consolidados para consulta rápida. bulas e apresentações"><span class="idx">12</span><span class="nm">infosWB</span><span class="ct">BULAS E APRESENTAÇÕES</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-orientacoes-aos-pais" data-b="orientações aos pais material de alta: cuidados domiciliares, sinais de alarme e retorno. bulas e apresentações"><span class="idx">13</span><span class="nm">Orientações aos Pais</span><span class="ct">BULAS E APRESENTAÇÕES</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-sitegpts-30" data-b="portal do acervo biblioteca com todos os endereços dos sitegpts, incluindo a receita ped v2.0. catálogo pediátrico"><span class="idx">14</span><span class="nm">Portal do Acervo</span><span class="ct">CATÁLOGO PEDIÁTRICO</span><span class="go" aria-hidden="true">↗</span></button></li><li><button class="row" type="button" data-t="site-portal" data-b="biblioteca pediátrica índice das dez ferramentas originais do projeto. planilhas da biblioteca"><span class="idx">15</span><span class="nm">Biblioteca Pediátrica</span><span class="ct">PLANILHAS DA BIBLIOTECA</span><span class="go" aria-hidden="true">↗</span></button></li>
+    </ul>
+    <p class="vazio" id="vazio" hidden>Nenhum projeto corresponde à busca.</p>
   </section>
 
   <section class="pane" id="paneFrame" role="tabpanel" aria-label="Ferramenta" hidden>
-    <div id="load"><div><div class="spin"></div><p id="loadTxt">Carregando…</p></div></div>
+    <div id="load"><div style="text-align:center"><div class="bar"><i></i></div><p>Carregando</p></div></div>
     <iframe id="frame" title="Ferramenta selecionada" src="about:blank"
             referrerpolicy="no-referrer-when-downgrade" allow="clipboard-write"></iframe>
   </section>
 </main>
 
+<footer>
+  <div>
+    <h4>Sobre</h4>
+    <p>Acervo clínico pediátrico de uso médico. Material de apoio à decisão — não substitui avaliação
+       clínica, bula vigente nem protocolo institucional.</p>
+  </div>
+  <div>
+    <h4>Endereço</h4>
+    <p>Belo Horizonte — Minas Gerais<br>Brasil</p>
+  </div>
+  <div>
+    <h4>Contato</h4>
+    <p>Dr. Iago Vildete Almeida Chaves<br>CRM-MG 87901</p>
+  </div>
+  <div class="lang">Português <span aria-hidden="true">▾</span></div>
+</footer>
+
 <script>
 (function(){
 "use strict";
-var SITES={}
-    ,BASE='https://iagochaves3-cell.github.io/'
-    ,paneInicio=document.getElementById('paneInicio')
-    ,paneFrame=document.getElementById('paneFrame')
-    ,frame=document.getElementById('frame')
-    ,load=document.getElementById('load')
-    ,loadTxt=document.getElementById('loadTxt')
-    ,novaAba=document.getElementById('novaAba')
-    ,tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'))
-    ,cards=Array.prototype.slice.call(document.querySelectorAll('article'))
-    ,carregados={}
-    ,atual='inicio';
+var BASE='https://iagochaves3-cell.github.io/';
+var ORDEM=["site-prescricao","site-catalogo-farmacologico-anvisa","site-catalogo-pediatrico","site-prescricao-pediatrica-segura","site-receitapediago","site-infusao-bic","site-dx-pediatricos-392","site-catalogo-diagnosticos","site-anamnese-pediatrica","site-emergencias-terapeutica","site-reidratacao-pediatrica","site-infoswb","site-orientacoes-aos-pais","site-sitegpts-30","site-portal"];                 // slugs na ordem das abas
+var MAP={"site-prescricao":{url:"https://iagochaves3-cell.github.io/site-prescricao/",nome:"Prescrição",desc:"403 medicamentos, 1.520 apresentações e 2.281 esquemas. Dose, volume, gotas e vazão pelo peso e pela idade.",cat:"Posologia pediátrica"},"site-catalogo-farmacologico-anvisa":{url:"https://iagochaves3-cell.github.io/site-catalogo-farmacologico-anvisa/",nome:"Catálogo ANVISA",desc:"555 fármacos com monografia, 1.611 posologias por indicação e 10.000 esquemas.",cat:"Catálogo e conversões"},"site-catalogo-pediatrico":{url:"https://iagochaves3-cell.github.io/site-catalogo-pediatrico/",nome:"Catálogo Posológico",desc:"Índice posológico com atualizações diárias e consulta por nome do fármaco.",cat:"Catálogo e planilhas"},"site-prescricao-pediatrica-segura":{url:"https://iagochaves3-cell.github.io/site-prescricao-pediatrica-segura/",nome:"Prescrição Pediátrica Segura",desc:"Script mestre ampliado e terapêutica completa, com protocolos numerados.",cat:"Diluições e monografias"},"site-receitapediago":{url:"https://iagochaves3-cell.github.io/site-receitapediago/",nome:"ReceitaPediago",desc:"Revisão clínica e contratos versionados do acervo Receita PED.",cat:"Planilhas da biblioteca"},"site-infusao-bic":{url:"https://iagochaves3-cell.github.io/site-infusao-bic/",nome:"Infusão Contínua",desc:"Drogas vasoativas e sedativos em bomba de infusão, com regras de diluição por kg.",cat:"Diluições e monografias"},"site-dx-pediatricos-392":{url:"https://iagochaves3-cell.github.io/site-dx-pediatricos-392/",nome:"Diagnósticos",desc:"385 diagnósticos com orientação clínica, riscos, evolução e opções terapêuticas.",cat:"Conduta pediátrica"},"site-catalogo-diagnosticos":{url:"https://iagochaves3-cell.github.io/site-catalogo-diagnosticos/",nome:"Catálogo de Diagnósticos",desc:"315 do catálogo central somados a 1.500 nominais: 1.815 registros consultáveis.",cat:"Catálogo pediátrico"},"site-anamnese-pediatrica":{url:"https://iagochaves3-cell.github.io/site-anamnese-pediatrica/",nome:"Anamnese",desc:"Roteiro estruturado de anamnese e exame físico por sistemas e por ABCDE.",cat:"Medicações pediátricas"},"site-emergencias-terapeutica":{url:"https://iagochaves3-cell.github.io/site-emergencias-terapeutica/",nome:"Emergências",desc:"Condutas de urgência e emergência pediátrica organizadas por cenário clínico.",cat:"Medicações pediátricas"},"site-reidratacao-pediatrica":{url:"https://iagochaves3-cell.github.io/site-reidratacao-pediatrica/",nome:"Reidratação",desc:"Manutenção Holliday-Segar, expansão volêmica e reposição de perdas.",cat:"Planilhas da biblioteca"},"site-infoswb":{url:"https://iagochaves3-cell.github.io/site-infoswb/",nome:"infosWB",desc:"Compêndio de referência com dados clínicos consolidados para consulta rápida.",cat:"Bulas e apresentações"},"site-orientacoes-aos-pais":{url:"https://iagochaves3-cell.github.io/site-orientacoes-aos-pais/",nome:"Orientações aos Pais",desc:"Material de alta: cuidados domiciliares, sinais de alarme e retorno.",cat:"Bulas e apresentações"},"site-sitegpts-30":{url:"https://iagochaves3-cell.github.io/site-sitegpts-30/",nome:"Portal do Acervo",desc:"Biblioteca com todos os endereços dos SiteGPTs, incluindo a Receita PED v2.0.",cat:"Catálogo pediátrico"},"site-portal":{url:"https://iagochaves3-cell.github.io/site-portal/",nome:"Biblioteca Pediátrica",desc:"Índice das dez ferramentas originais do projeto.",cat:"Planilhas da biblioteca"}};                    // slug -> {url, nome, desc, cat}
+var nav=Array.prototype.slice.call(document.querySelectorAll('.nv'));
+var rows=Array.prototype.slice.call(document.querySelectorAll('.row'));
+var paneInicio=document.getElementById('paneInicio');
+var paneFrame=document.getElementById('paneFrame');
+var frame=document.getElementById('frame');
+var load=document.getElementById('load');
+var h1=document.getElementById('t1');
+var sub=document.getElementById('sub');
+var conta=document.getElementById('conta');
+var busca=document.getElementById('busca');
+var vazio=document.getElementById('vazio');
+var atual=null;
 
-// mapa slug -> url
-SITES['site-prescricao']='https://iagochaves3-cell.github.io/site-prescricao/'; SITES['site-catalogo-farmacologico-anvisa']='https://iagochaves3-cell.github.io/site-catalogo-farmacologico-anvisa/'; SITES['site-catalogo-pediatrico']='https://iagochaves3-cell.github.io/site-catalogo-pediatrico/'; SITES['site-prescricao-pediatrica-segura']='https://iagochaves3-cell.github.io/site-prescricao-pediatrica-segura/'; SITES['site-receitapediago']='https://iagochaves3-cell.github.io/site-receitapediago/'; SITES['site-infusao-bic']='https://iagochaves3-cell.github.io/site-infusao-bic/'; SITES['site-dx-pediatricos-392']='https://iagochaves3-cell.github.io/site-dx-pediatricos-392/'; SITES['site-catalogo-diagnosticos']='https://iagochaves3-cell.github.io/site-catalogo-diagnosticos/'; SITES['site-anamnese-pediatrica']='https://iagochaves3-cell.github.io/site-anamnese-pediatrica/'; SITES['site-emergencias-terapeutica']='https://iagochaves3-cell.github.io/site-emergencias-terapeutica/'; SITES['site-reidratacao-pediatrica']='https://iagochaves3-cell.github.io/site-reidratacao-pediatrica/'; SITES['site-infoswb']='https://iagochaves3-cell.github.io/site-infoswb/'; SITES['site-orientacoes-aos-pais']='https://iagochaves3-cell.github.io/site-orientacoes-aos-pais/'; SITES['site-sitegpts-30']='https://iagochaves3-cell.github.io/site-sitegpts-30/'; SITES['site-portal']='https://iagochaves3-cell.github.io/site-portal/';
+function siteDe(slug){ return MAP[slug]; }
 
-function pinta(id){
-  tabs.forEach(function(t){
-    var on=t.getAttribute('data-t')===id;
-    t.setAttribute('aria-selected',on?'true':'false');
-    if(on) t.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
-  });
+function marcar(slug){
+  nav.forEach(function(b){b.setAttribute('aria-selected', b.getAttribute('data-t')===slug?'true':'false');});
+  var on=nav.filter(function(b){return b.getAttribute('data-t')===slug;})[0];
+  if(on){ var box=document.querySelector('.nav');
+    var l=on.offsetLeft-box.clientWidth/2+on.clientWidth/2;
+    box.scrollTo({left:Math.max(0,l),behavior:'reduce' in window?'auto':'smooth'}); }
 }
 
-function abre(id){
-  if(!id||id===atual) return;
-  atual=id;
-  pinta(id);
-  try{history.replaceState(null,'','#'+id);}catch(e){}
+function indice(){
+  atual=null;
+  document.body.classList.remove('modo-site');
+  paneFrame.hidden=true; paneInicio.hidden=false;
+  marcar('__indice__');
+  h1.innerHTML='Painel <em>Pediátrico</em>';
+  sub.textContent='Da consulta regulatória à posologia à beira do leito — 15 ferramentas num só lugar.';
+  try{history.replaceState(null,'','#');}catch(e){}
+}
 
-  if(id==='inicio'){
-    paneFrame.hidden=true; paneInicio.hidden=false;
-    novaAba.hidden=true;
-    return;
-  }
-  var url=SITES[id];
+function abre(slug){
+  var s=siteDe(slug); if(!s) return;
+  atual=slug;
+  document.body.classList.add('modo-site');
   paneInicio.hidden=true; paneFrame.hidden=false;
-  novaAba.hidden=false; novaAba.setAttribute('data-url',url);
+  marcar(slug);
+  h1.textContent=s.nome.toUpperCase();
+  sub.textContent=s.desc;
+  try{history.replaceState(null,'','#'+slug);}catch(e){}
 
-  // carrega sob demanda, uma única vez
   var esconde=function(){load.hidden=true;};
-  if(!carregados[id]){
+  if(frame.getAttribute('src')!==s.url){
     load.hidden=false;
-    loadTxt.textContent='Carregando '+id.replace('site-','')+'…';
-    frame.src=url;
-    carregados[id]=true;
+    frame.src=s.url;
     frame.addEventListener('load',esconde,{once:true});
-    // fallback: se o evento load não disparar, libera a tela
     setTimeout(esconde,6000);
-  } else {
-    // já carregada: garante que o iframe aponta para a aba certa
-    if(frame.getAttribute('src')!==url) frame.src=url;
-    load.hidden=true;
-  }
+  } else { load.hidden=true; }
 }
 
-tabs.forEach(function(t){
-  t.addEventListener('click',function(){abre(t.getAttribute('data-t'));});
-});
-cards.forEach(function(a){
-  var b=a.querySelector('.open');
-  if(b) b.addEventListener('click',function(){
-    abre(b.getAttribute('data-t'));
-    document.querySelector('main').scrollTop=0;
-  });
-});
-novaAba.addEventListener('click',function(){
-  var u=novaAba.getAttribute('data-url');
-  if(u) window.open(u,'_blank','noopener');
-});
-document.getElementById('brand').addEventListener('click',function(e){
-  e.preventDefault(); abre('inicio');
+// cliques
+nav.forEach(function(b){b.addEventListener('click',function(){abre(b.getAttribute('data-t'));});});
+rows.forEach(function(r){r.addEventListener('click',function(){abre(r.getAttribute('data-t'));});});
+document.getElementById('logo').addEventListener('click',function(e){e.preventDefault();indice();});
+document.getElementById('novaAba').addEventListener('click',function(){
+  var s=atual&&siteDe(atual); if(s) window.open(s.url,'_blank','noopener');
 });
 
-// setas do teclado entre abas
-document.querySelector('.tabbar').addEventListener('keydown',function(e){
-  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
-  var i=tabs.indexOf(document.activeElement);
-  if(i<0) return;
-  var n=(e.key==='ArrowRight')?Math.min(i+1,tabs.length-1):Math.max(i-1,0);
-  tabs[n].focus(); abre(tabs[n].getAttribute('data-t')); e.preventDefault();
+// setas: percorrem os sites na ordem
+function passo(d){
+  var i=atual?ORDEM.indexOf(atual):-1;
+  var n=(i+d+ORDEM.length)%ORDEM.length;
+  abre(ORDEM[n]);
+}
+document.getElementById('prev').addEventListener('click',function(){passo(-1);});
+document.getElementById('next').addEventListener('click',function(){passo(1);});
+
+// teclado
+document.addEventListener('keydown',function(e){
+  if(e.target===busca) return;
+  if(e.key==='ArrowLeft'){e.preventDefault();passo(-1);}
+  if(e.key==='ArrowRight'){e.preventDefault();passo(1);}
+  if(e.key==='Escape'){indice();}
 });
 
-// ---- busca do índice ----
-var busca=document.getElementById('busca'),
-    fb=document.getElementById('feedback'),
-    vazio=document.getElementById('vazio');
-function norm(t){return (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+// busca
 busca.addEventListener('input',function(){
-  var q=norm(busca.value.trim()),n=0;
-  cards.forEach(function(a){
-    var ok=!q||norm(a.getAttribute('data-tags')).indexOf(q)>=0;
-    a.hidden=!ok; if(ok)n++;
+  var q=busca.value.trim().toLowerCase(),n=0;
+  rows.forEach(function(r){
+    var ok=!q||r.getAttribute('data-b').indexOf(q)>=0;
+    r.parentNode.hidden=!ok; if(ok)n++;
   });
   vazio.hidden=n>0;
-  fb.textContent=n+(n===1?' projeto encontrado':' projetos encontrados');
+  conta.textContent=n+(n===1?' projeto':' projetos');
 });
+conta.textContent=rows.length+' projetos';
 
-// ---- tema ----
-var raiz=document.documentElement, btnT=document.getElementById('theme');
-function pintaTema(t){
+// tema
+var raiz=document.documentElement, bt=document.getElementById('theme');
+function tema(t){
   raiz.setAttribute('data-theme',t);
-  btnT.textContent=(t==='light'?'Tema escuro':'Tema claro');
-  btnT.setAttribute('aria-pressed',t==='light'?'true':'false');
+  bt.textContent=(t==='light')?'◐':'◑';
+  bt.setAttribute('title',(t==='light')?'Tema escuro':'Tema claro');
 }
 var salvo=null; try{salvo=localStorage.getItem('pp-tema');}catch(e){}
-pintaTema(salvo==='light'?'light':'dark');
-btnT.addEventListener('click',function(){
-  var novo=(raiz.getAttribute('data-theme')==='light')?'dark':'light';
-  pintaTema(novo);
-  try{localStorage.setItem('pp-tema',novo);}catch(e){}
+tema(salvo==='light'?'light':'dark');
+bt.addEventListener('click',function(){
+  var nv=(raiz.getAttribute('data-theme')==='light')?'dark':'light';
+  tema(nv); try{localStorage.setItem('pp-tema',nv);}catch(e){}
 });
 
-// ---- abre a aba do endereço (#slug) ----
-var inicial=(location.hash||'').replace('#','');
-if(inicial&&(inicial==='inicio'||SITES[inicial])) abre(inicial);
-else { novaAba.hidden=true; }
+// rota inicial
+var h=(location.hash||'').replace('#','');
+if(h&&siteDe(h)) abre(h); else indice();
 
-window.__TESTE={abas:tabs.length-1,ok:tabs.length-1===15};
+window.__TESTE={abas:nav.length,projetos:rows.length,ok:nav.length===15&&rows.length===15};
 })();
 </script>
-</body></html>
+</body>
+</html>
