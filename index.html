@@ -210,16 +210,18 @@ function abre(id){
   novaAba.hidden=false; novaAba.setAttribute('data-url',url);
 
   // carrega sob demanda, uma única vez
+  var esconde=function(){load.hidden=true;};
   if(!carregados[id]){
     load.hidden=false;
     loadTxt.textContent='Carregando '+id.replace('site-','')+'…';
     frame.src=url;
     carregados[id]=true;
-    var esconde=function(){load.hidden=true;};
     frame.addEventListener('load',esconde,{once:true});
     // fallback: se o evento load não disparar, libera a tela
     setTimeout(esconde,6000);
   } else {
+    // já carregada: garante que o iframe aponta para a aba certa
+    if(frame.getAttribute('src')!==url) frame.src=url;
     load.hidden=true;
   }
 }
