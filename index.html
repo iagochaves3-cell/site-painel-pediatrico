@@ -215,10 +215,10 @@ function abre(id){
     loadTxt.textContent='Carregando '+id.replace('site-','')+'…';
     frame.src=url;
     carregados[id]=true;
-    frame.addEventListener('load',function aoCarregar(){
-      load.hidden=true;
-      frame.removeEventListener('load',aoCarregar);
-    });
+    var esconde=function(){load.hidden=true;};
+    frame.addEventListener('load',esconde,{once:true});
+    // fallback: se o evento load não disparar, libera a tela
+    setTimeout(esconde,6000);
   } else {
     load.hidden=true;
   }
